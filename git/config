@@ -22,7 +22,7 @@
 
   br = branch
   bra = branch -a
-  brd = branch -D
+  brd = "!f() { if [ $# -gt 0 ]; then git branch -D \"$@\"; else git branch --format='%(refname:short)' | grep -vx \"$(git branch --show-current)\" | fzf -m | xargs -r git branch -D; fi; }; f"
 
   # Switch to a branch, creating it if necessary
   go = "!f() { git checkout -b \"$1\" 2> /dev/null || git checkout \"$1\"; }; f"

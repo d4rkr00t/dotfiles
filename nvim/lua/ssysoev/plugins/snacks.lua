@@ -187,6 +187,9 @@ return {
       },
       gitbrowse = {
         enabled = true,
+        open = function(url)
+          vim.ui.open((url:gsub("://ssh%.bitbucket%.org", "://bitbucket.org")))
+        end,
         url_patterns = {
           ["bitbucket%.org"] = {
             branch = "/src/{branch}",

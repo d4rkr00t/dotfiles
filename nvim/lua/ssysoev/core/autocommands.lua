@@ -6,7 +6,7 @@ au("TextYankPost", {
   group = ag("yank_highlight", {}),
   pattern = "*",
   callback = function()
-    vim.hl.on_yank({ higroup = "IncSearch", timeout = 80 })
+    vim.hl.hl_op({ higroup = "IncSearch", timeout = 80 })
   end,
 })
 

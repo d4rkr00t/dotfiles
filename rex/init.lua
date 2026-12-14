@@ -25,11 +25,13 @@ end
 
 -- insert paths (from git root) into the pane, @-prefixed for AI tools
 local insert_files = [[
+cwd=$(pwd -P)
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
 if [ "$2" = 1 ]; then quote='s/ /\\ /g; s/^/@/'; else quote="s/'/'\\\\''/g; s/.*/'&'/"; fi
 out=$(fd --type f --hidden --follow --exclude .git |
   fzf --multi --reverse --header='[Insert Files]' \
       --preview='bat --style=numbers --color=always {}' --preview-window=right:55% |
+  if [ "$2" = 1 ] || [ "$cwd" = "$PWD" ]; then cat; else tr '\n' '\0' | xargs -0 -r grealpath -ms --relative-to="$cwd" --; fi |
   sed "$quote" | tr '\n' ' ')
 [ -n "$out" ] && rex send -b "$1" "$out"
 ]]
@@ -54,9 +56,21 @@ if [ "$key" = ctrl-n ]; then
   printf 'New folder in %s/: ' "$dir"; read -r sub; [ -z "$sub" ] && exit 0
   dir="$dir/$sub"; mkdir -p "$dir" && zoxide add "$dir" || exit 1
 fi
-name=$(basename "$dir" | tr '.: ' '---')
-id=$(rex ls --json | jq -r --arg l "$name" '.sessions[]? | select(.label == $l) | .session_id' | head -1)
-[ -z "$id" ] && id=$(rex new "$name" -c "$dir" --json | jq -r .session_id)
+sessions=$(rex ls --json) || exit 1
+parent=$dir
+name=
+while :; do
+  name=$(basename "$parent" | tr '.: ' '---')${name:+-$name}
+  id=$(printf '%s' "$sessions" | jq -r --arg l "$name" 'first(.sessions[]? | select(.label == $l) | .session_id) // empty') || exit 1
+  if [ -z "$id" ]; then
+    id=$(rex new "$name" -c "$dir" --json | jq -er .session_id) || exit 1
+    break
+  fi
+  cwd=$(rex block call -s "$id" process | jq -r '.foreground.cwd // .child.cwd // empty')
+  [ "$cwd" = "$dir" ] && break
+  [ "$parent" = / ] && exit 1
+  parent=$(dirname "$parent")
+done
 rex -C "$1" do session.select session_id="$id"
 ]]
 

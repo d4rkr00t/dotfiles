@@ -17,4 +17,3 @@ export HISTIGNORE="ls:cd:cd -:pwd:exit:date"
 reset_terminal_modes() {
     [ -z "$TMUX" ] && printf '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1006l\e[?2004l'
 }
-export PROMPT_COMMAND="reset_terminal_modes${PROMPT_COMMAND:+; $PROMPT_COMMAND}"

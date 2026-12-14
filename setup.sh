@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 shopt -s dotglob
 
 DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -25,7 +26,7 @@ stub "$HOME/.zshrc" "source \"$DIR/rc/zshrc\""
 stub "$HOME/.bashrc" "source \"$DIR/rc/bashrc\""
 stub "$HOME/.bash_profile" 'source ~/.bashrc'
 
-mkdir -p "$HOME/.config/git" "$HOME/.claude" "$HOME/.codex"
+mkdir -p "$HOME/.config/git"
 
 # Git reads ~/.config/git/config as well as ~/.gitconfig; the latter stays a
 # local untracked file for machine-specific settings.
@@ -38,19 +39,9 @@ stub "$HOME/.gitconfig" "# machine-local git config, not tracked"
 # link nvim config
 ln -sfn "$DIR/nvim/" "$HOME/.config/"
 
-# link skills
-ln -sfn "$DIR/skills/" "$HOME/.claude/skills"
-ln -sfn "$DIR/skills/" "$HOME/.codex/skills"
-
-ln -sfn "$DIR/misc/.claude.md" "$HOME/.claude/CLAUDE.md"
+bash "$DIR/init/.agents.sh"
 
 # link rex config (replace an older whole-dir symlink so ln doesn't write through it)
 [ -L "$HOME/.config/rex" ] && rm "$HOME/.config/rex"
 mkdir -p "$HOME/.config/rex"
 ln -sfn "$DIR/rex/init.lua" "$HOME/.config/rex/init.lua"
-
-# claude status line (merged, settings.json is also written by claude and managed tooling)
-settings="$HOME/.claude/settings.json"
-[ -f "$settings" ] || echo '{}' > "$settings"
-jq --arg cmd "$DIR/misc/claude-statusline.sh" '.statusLine = {type: "command", command: $cmd}' \
-    "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"

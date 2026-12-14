@@ -14,8 +14,14 @@ IFS=$'\x1f' read -r model dir pct size cost ms add del effort five spend < <(jq 
 ] | map(tostring) | join("\u001f")')
 
 export GIT_OPTIONAL_LOCKS=0
-branch=$(git -C "$dir" branch --show-current 2>/dev/null)
-dirty=$(git -C "$dir" status --porcelain 2>/dev/null | head -1)
+branch= dirty=
+while read -r kind key value; do
+  case "$kind $key" in
+    "# branch.head") [[ $value == "(detached)" ]] || branch=$value ;;
+    "# "*) ;;
+    *) dirty=1; break ;;
+  esac
+done < <(git -C "$dir" status --porcelain=v2 --branch --no-ahead-behind 2>/dev/null)
 
 color() { (( $1 >= 80 )) && echo 31 || { (( $1 >= 60 )) && echo 33 || echo 32; }; }
 

@@ -7,7 +7,11 @@ if [ -d "$HOME/.cargo/bin" ]; then
   export PATH="$HOME/.cargo/bin:$PATH"
 fi
 
-eval "$(fnm env)"
+if [ -n "$ZSH_VERSION" ]; then
+  eval "$(fnm env --shell zsh)"
+else
+  eval "$(fnm env --shell bash)"
+fi
 
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$HOME/.orbit/bin:$BUN_INSTALL/bin:$PATH"

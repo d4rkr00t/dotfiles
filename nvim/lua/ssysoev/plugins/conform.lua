@@ -9,7 +9,7 @@ return {
       local prettier_fallback = util.from_node_modules("prettier")
       local function prettier_bin(self, ctx)
         local found = vim.fs.find("node_modules/prettier/bin/prettier.cjs",
-          { upward = true, path = ctx.dirname, limit = 10 })
+          { upward = true, path = ctx.dirname })
         return found[1] or prettier_fallback(self, ctx)
       end
 

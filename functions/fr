@@ -2,10 +2,10 @@
 
 fr() {
   about 'Find and replace'
-  param '1: filename to search'
+  param '1: filename glob'
   param '2: pattern which will be replaced'
   param '3: pattern on what :2 will be replaced'
-  example '$ fr .js tset test'
+  example '$ fr "*.js" tset test'
   group 'search'
 
   find . -type f -iname "$1" -exec sed -i '' -e "s/$2/$3/g" {} +

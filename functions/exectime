@@ -8,7 +8,7 @@ exectime() {
 
   local start_time=`date +%s`
 
-  eval "$@"
+  "$@"
   hr
   echo "run time is $(($(date +%s) - start_time))s"
   hr

@@ -7,5 +7,7 @@ cdgr() {
   example '$ cdgr'
   group 'nav'
 
-  cd `git root`
+  local root
+  root=$(git root) || return 1
+  cd "$root"
 }

@@ -9,22 +9,28 @@ function show_contents {
   fi
 }
 
-function show_global {
-  show_contents Global `git config --global core.excludesfile`
+function global_ignore {
+  local file
+  file=$(git config --global --path --get core.excludesfile)
+  file=${file:-${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore}
+  if [ "$#" -gt 0 ]; then
+    mkdir -p "$(dirname "$file")" || return 1
+    add_patterns "$file" "$@" || return 1
+    echo
+  fi
+  show_contents Global "$file"
 }
 
-function add_global {
-  add_patterns `git config --global core.excludesfile` "$@"
-}
-
-function show_local {
-  cd "$(git root)"
-  show_contents Local .gitignore
-}
-
-function add_local {
-  cd "$(git root)"
-  add_patterns .gitignore "$@"
+function local_ignore {
+  local root action=$1
+  root=$(git rev-parse --show-toplevel) || return 1
+  shift
+  if [ "$#" -gt 0 ]; then
+    add_patterns "$root/.gitignore" "$@" || return 1
+    if [ "$action" = add ]; then return 0; fi
+    echo
+  fi
+  show_contents Local "$root/.gitignore"
 }
 
 function add_patterns {
@@ -37,21 +43,19 @@ function add_patterns {
 }
 
 if test $# -eq 0; then
-   show_global
+   global_ignore
    echo "---------------------------------"
-   show_local
+   local_ignore show
 else
   case "$1" in
     -l|--local)
-      test $# -gt 1 && add_local "${@:2}" && echo
-      show_local
+      local_ignore show "${@:2}"
       ;;
     -g|--global)
-      test $# -gt 1 && add_global "${@:2}" && echo
-      show_global
+      global_ignore "${@:2}"
       ;;
     *)
-      add_local "$@"
+      local_ignore add "$@"
       ;;
   esac
 fi

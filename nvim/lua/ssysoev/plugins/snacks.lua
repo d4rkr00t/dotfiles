@@ -177,6 +177,14 @@ return {
     lazy = false,
     config = function(_, opts)
       require("snacks").setup(opts)
+      if vim.env.TERM_PROGRAM == "rex" then
+        table.insert(Snacks.image.terminal.envs(), {
+          name = "rex",
+          terminal = "rex",
+          supported = true,
+          placeholders = true,
+        })
+      end
       patch_resume()
     end,
     opts = {
@@ -198,6 +206,11 @@ return {
             commit = "/commits/{commit}",
           },
         }
+      },
+      image = {
+        enabled = true,
+        formats = { "png", "jpg", "jpeg", "gif", "bmp", "webp", "tif", "tiff", "heic", "avif", "icns", "ico" },
+        doc = { enabled = false },
       },
       input = { enabled = true },
       picker = {

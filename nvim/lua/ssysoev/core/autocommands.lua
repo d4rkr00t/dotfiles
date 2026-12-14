@@ -12,6 +12,17 @@ au("TextYankPost", {
 
 local ui_group = ag("ui_tweaks", { clear = true })
 
+au("BufWinEnter", {
+  group = ui_group,
+  callback = function(ev)
+    local bo = vim.bo[ev.buf]
+    if bo.filetype == "image" and bo.buftype == "" then
+      vim.api.nvim_buf_clear_namespace(ev.buf, Snacks.image.placement.ns, 0, -1)
+      Snacks.image.buf.attach(ev.buf)
+    end
+  end,
+})
+
 -- open help in vertical split
 au("FileType", {
   group = ui_group,

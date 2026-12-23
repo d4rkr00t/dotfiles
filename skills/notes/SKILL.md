@@ -21,6 +21,8 @@ Vault is outside the Bash sandbox: reads work, writes and `git` need `dangerousl
 | Idea     | `Notes/Ideas/`    | `Idea – <Title>.md`              | `[[Idea]]`      |
 | Research | `Notes/Research/` | `Research – <Title>.md`          | `[[Research]]`  |
 | Writing  | `Notes/Writings/` | `Writings – <Title>.md`          | `[[Writings]]`  |
+| Study    | `Notes/Study/`    | `Study – <Topic>.md`             | `[[Self-Study]]`|
+| Travel   | `Notes/Travel/`   | `Travel – <Place> YYYY.MM.md`    | `[[Travel]]`    |
 | Leetcode | `Leetcode/Tasks/` | `Leetcode <N> – <Title>.md`      | `[[Leetcode]]`  |
 | Concept  | `Notes/Default/`  | `<Concept>.md` (no prefix)       | —               |
 

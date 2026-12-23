@@ -1,6 +1,6 @@
 ---
 name: active-task
-description: Drive work from a per-task plan file in `.active-tasks/` - clarify, plan, implement, track. Use only when invoked explicitly.
+description: Drive work from a per-task plan file in `.active-tasks/` - clarify, plan, implement, track. Use for any planning work, or when invoked explicitly.
 ---
 
 Task file: `.active-tasks/<slug>.md` in repo root. Resolve `<slug>` once, at start:
@@ -10,7 +10,7 @@ Task file: `.active-tasks/<slug>.md` in repo root. Resolve `<slug>` once, at sta
 
 Missing → create from user request. Tell user resolved path before any work. Touch only own task file — never edit other files in `.active-tasks/`.
 
-Apply `/ponytail` to every solution. Write plan prose through `/caveman` — file paths, code symbols, commands stay verbatim.
+Apply `/ponytail` to every solution. Write plan prose in the task file through `/caveman` — file paths, code symbols, commands stay verbatim. Caveman covers task file text only, overriding its whole-session rule: chat replies stay normal unless user invoked `/caveman` themselves.
 
 User said 'continue' → plan already in task file. Resume from step 5. Else full process:
 

@@ -11,8 +11,13 @@ sanitize() {
     local file_clean=`echo $file | tr '[:upper:]' '[:lower:]' | tr -cd "[:alnum:]-_."`
 
     if [ "${file}" != "${file_clean}" ]; then
+      # -ef: on a case-insensitive disk a case-only rename "exists" already
+      if [ -z "$file_clean" ] || { [ -e "$file_clean" ] && ! [ "$file" -ef "$file_clean" ]; }; then
+        echo "skipped: $file (target '$file_clean' is empty or exists)" >&2
+        continue
+      fi
       echo "$file > $file_clean"
-      mv "$file" "$file_clean"
+      mv -- "$file" "$file_clean"
     fi
   done
 }

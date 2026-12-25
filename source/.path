@@ -1,5 +1,10 @@
 #!/bin/sh
 
+# macOS puts /opt/homebrew/bin after /usr/bin, which hides brewed git, bash, etc.
+if [ -d /opt/homebrew/bin ]; then
+  export PATH="/opt/homebrew/bin:$PATH"
+fi
+
 # Add more locations to PATH
 export PATH="$DOTFILES/bin:$DOTFILES/bin/git:$PATH"
 

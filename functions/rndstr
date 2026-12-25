@@ -10,8 +10,5 @@ rndstr() {
   example '$ rndstr list.txt 10'
   group 'other'
 
-  local count=$2
-
-  : ${count:=-1}
-  f=$1; n=$(expr $RANDOM \* `cat $f | wc -l` \/ 32768 + 1); head -n $n $f | tail $count
+  sort -R "$1" | head -n "${2:-1}"
 }

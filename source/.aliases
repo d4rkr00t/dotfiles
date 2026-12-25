@@ -73,7 +73,7 @@ alias l="ls -lF"
 # List all files colorized in long format, including dot files
 alias la="ls -laF"
 # List only directories
-alias lsd="ls -lFd"
+alias lsd="eza -lD"
 
 #
 # Misc

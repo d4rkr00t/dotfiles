@@ -12,4 +12,5 @@ skills/twg
 skills/twg-*
 skills/perf-regression
 skills/synced/
+skills/.trash/
 nvim/undo

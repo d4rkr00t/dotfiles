@@ -4,7 +4,9 @@ description: Drive work from a per-task plan file in `.active-tasks/` - clarify,
 ---
 
 Task file: `.active-tasks/<slug>.md` in repo root. Resolve `<slug>` once, at start:
-1. Arg given (`/active-task <slug>`, `continue <slug>`) → use it.
+1. Arg given:
+   - Matches an existing `.active-tasks/<arg>.md`, or is a single word/kebab-case (`/active-task <slug>`, `continue <slug>`) → use it as slug.
+   - Anything else → it is the task description. Derive a 2–4 word kebab-case slug, create the file with the description in it. Slug already exists → ask: resume it or pick a new name.
 2. Else `git branch --show-current`, `/` → `-`, unless `main`/`master`.
 3. Else list `.active-tasks/*.md`, ask user to pick one or name new.
 

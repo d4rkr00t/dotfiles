@@ -14,11 +14,7 @@ link_shared() {
 }
 
 link_shared "$DIR/misc/.claude.md" "$HOME/.claude/CLAUDE.md"
-agents="$HOME/.codex/AGENTS.md"
-if [ -L "$agents" ] && [ "$(readlink "$agents")" = "$DIR/misc/.codex.md" ] && [ ! -e "$agents" ]; then
-    unlink "$agents"
-fi
-link_shared "$DIR/misc/.claude.md" "$agents"
+link_shared "$DIR/misc/.claude.md" "$HOME/.codex/AGENTS.md"
 
 claude="$HOME/.claude/skills"
 [ -e "$claude" ] || link_shared "$DIR/skills" "$claude"
@@ -30,11 +26,10 @@ for skill in "$DIR"/skills/*; do
     fi
 done
 
-# Old setup linked into Codex's existing skills directory on some machines.
-for old in "$HOME/.codex/skills/skills" "$HOME/.codex/skills"; do
-    if [ -L "$old" ] && [ "$old" -ef "$DIR/skills" ]; then
-        unlink "$old"
-    fi
+# Drop links to skills that were removed from the repo.
+for link in "$HOME"/.agents/skills/* "$claude"/*; do
+    [ -L "$link" ] && [ ! -e "$link" ] || continue
+    case "$(readlink "$link")" in "$DIR"/skills/*) unlink "$link" ;; esac
 done
 
 # claude status line (merged, settings.json is also written by claude and managed tooling)

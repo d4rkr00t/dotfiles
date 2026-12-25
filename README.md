@@ -15,15 +15,9 @@ Optional:
 ./init/.npm.sh    # npm init defaults
 ```
 
-Machine set up from the old layout (rc files in `link/`, workmux, tpm): after `git pull && ./setup.sh`, run once:
-
-```bash
-./init/.migrate.sh
-```
-
 ## What `setup.sh` does
 
-- Symlinks every file in `link/` into `$HOME` (tmux, wezterm, aerospace, readline, curl, wget, screen).
+- Symlinks every file in `link/` into `$HOME` (tmux, wezterm, aerospace, readline, curl, wget).
 - Writes `~/.zshrc`, `~/.bashrc` and `~/.bash_profile` as untracked stubs that source `rc/*`, unless a regular file already exists. Machine-specific lines and anything appended by other tools belong in those stubs or in `~/.extra`, not in the repo.
 - Symlinks `git/config` and `git/ignore` into `~/.config/git/`. `~/.gitconfig` is created as an empty untracked file if missing; git reads both and `git config --global` writes to `~/.gitconfig`.
 - Symlinks `nvim/` to `~/.config/nvim`, `rex/init.lua` to `~/.config/rex/`.

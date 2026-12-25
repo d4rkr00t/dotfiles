@@ -136,10 +136,6 @@ automatically-unhide-macos-hidden-apps = false
   run = ['layout floating']
 
 [[on-window-detected]]
-  if.app-id = "com.wulkano.kap"
-  run = ['layout floating']
-
-[[on-window-detected]]
   if.app-id = "com.safeincloud.Safe-In-Cloud.OSX"
   run = ['layout floating']
 
@@ -154,10 +150,6 @@ automatically-unhide-macos-hidden-apps = false
 [[on-window-detected]]
   if.app-id = "com.superlogical.rex"
   run = ['layout tiling', 'move-node-to-workspace 3']
-
-[[on-window-detected]]
-  if.app-id = "company.thebrowser.Browser"
-  run = ['move-node-to-workspace 5']
 
 [[on-window-detected]]
   if.app-id = "com.google.Chrome"

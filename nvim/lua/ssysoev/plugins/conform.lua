@@ -28,6 +28,7 @@ return {
           typescript = { "oxfmt", "prettier", stop_after_first = true },
           typescriptreact = { "oxfmt", "prettier", stop_after_first = true },
           json = { "prettier" },
+          jsonc = { "prettier" },
           svelte = { "prettier" },
           css = { "prettier" },
           html = { "prettier" },
